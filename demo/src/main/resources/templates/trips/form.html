@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit} ? 'Редактирование рейса' : 'Новый рейс'">Рейс</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚚 Система управления водителями и грузовиками</h1>
+            <p>Студент: Шулепов Иван, группа Ит-2</p>
+            <div class="nav-tabs">
+                <a href="/">Главная</a>
+                <a href="/drivers">Водители</a>
+                <a href="/trucks">Грузовики</a>
+                <a href="/cargos">Грузы</a>
+                <a href="/routes">Маршруты</a>
+                <a href="/trips" class="active">Рейсы</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 th:text="${isEdit} ? 'Редактировать рейс' : 'Добавить рейс'">Добавить рейс</h2>
+            
+            <form th:action="${actionUrl}" th:object="${trip}" method="post">
+                <!-- ИСПРАВЛЕНО: блок ошибок перемещён ВНУТРЬ формы -->
+                <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+                    <p>⚠️ Пожалуйста, исправьте ошибки в форме:</p>
+                    <ul>
+                        <li th:each="error : ${#fields.errors('*')}" th:text="${error}">Ошибка</li>
+                    </ul>
+                </div>
+                
+                <input type="hidden" th:field="*{id}" />
+                
+                <div class="form-group">
+                    <label for="driver">Водитель *</label>
+                    <select id="driver" th:field="*{driver.id}" required>
+                        <option value="">Выберите водителя</option>
+                        <option th:each="driver : ${drivers}" 
+                                th:value="${driver.id}" 
+                                th:text="${driver.fullName + ' (' + driver.driverStatus + ')'}"
+                                th:selected="${trip.driver?.id == driver.id}">Иванов А.П.</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('driver')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{driver}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="truck">Грузовик *</label>
+                    <select id="truck" th:field="*{truck.id}" required>
+                        <option value="">Выберите грузовик</option>
+                        <option th:each="truck : ${trucks}" 
+                                th:value="${truck.id}" 
+                                th:text="${truck.brand + ' ' + truck.model + ' (' + truck.plateNumber + ')'}"
+                                th:selected="${trip.truck?.id == truck.id}">MAN TGX</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('truck')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{truck}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cargo">Груз *</label>
+                    <select id="cargo" th:field="*{cargo.id}" required>
+                        <option value="">Выберите груз</option>
+                        <option th:each="cargo : ${cargos}" 
+                                th:value="${cargo.id}" 
+                                th:text="${cargo.description + ' (' + cargo.weightTons + ' т)'}"
+                                th:selected="${trip.cargo?.id == cargo.id}">Стеклянная тара</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('cargo')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{cargo}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="route">Маршрут *</label>
+                    <select id="route" th:field="*{route.id}" required>
+                        <option value="">Выберите маршрут</option>
+                        <option th:each="route : ${routes}" 
+                                th:value="${route.id}" 
+                                th:text="${route.routeDescription}"
+                                th:selected="${trip.route?.id == route.id}">Пермь → Москва</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('route')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{route}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="departureDate">Дата отправления *</label>
+                    <input type="date" id="departureDate" th:field="*{departureDate}" required>
+                    <div th:if="${#fields.hasErrors('departureDate')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{departureDate}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="arrivalDate">Дата прибытия *</label>
+                    <input type="date" id="arrivalDate" th:field="*{arrivalDate}" required>
+                    <div th:if="${#fields.hasErrors('arrivalDate')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{arrivalDate}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tripStatus">Статус *</label>
+                    <select id="tripStatus" th:field="*{tripStatus}" required>
+                        <option value="">Выберите статус</option>
+                        <option th:each="status : ${statuses}" 
+                                th:value="${status}" 
+                                th:text="${status}"
+                                th:selected="${trip.tripStatus == status}">Запланирован</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('tripStatus')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{tripStatus}">Ошибка</div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" 
+                            th:text="${isEdit} ? '💾 Сохранить изменения' : '➕ Добавить рейс'">
+                        Добавить
+                    </button>
+                    <a href="/trips" class="btn btn-warning">↩️ Отмена</a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 Шулепов Иван, группа Ит-2 | Лабораторная работа по БД и СУБД</p>
+        </div>
+    </div>
+</body>
+</html>

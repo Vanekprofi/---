@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit} ? 'Редактирование грузовика' : 'Новый грузовик'">Грузовик</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚚 Система управления водителями и грузовиками</h1>
+            <p>Студент: Шулепов Иван, группа Ит-2</p>
+            <div class="nav-tabs">
+                <a href="/">Главная</a>
+                <a href="/drivers">Водители</a>
+                <a href="/trucks" class="active">Грузовики</a>
+                <a href="/cargos">Грузы</a>
+                <a href="/routes">Маршруты</a>
+                <a href="/trips">Рейсы</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 th:text="${isEdit} ? 'Редактировать грузовик' : 'Добавить грузовик'">Добавить грузовик</h2>
+            
+            <form th:action="${actionUrl}" th:object="${truck}" method="post">
+                <!-- ИСПРАВЛЕНО: блок ошибок перемещён ВНУТРЬ формы -->
+                <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+                    <p>⚠️ Пожалуйста, исправьте ошибки в форме:</p>
+                    <ul>
+                        <li th:each="error : ${#fields.errors('*')}" th:text="${error}">Ошибка</li>
+                    </ul>
+                </div>
+                
+                <input type="hidden" th:field="*{id}" />
+                
+                <div class="form-group">
+                    <label for="brand">Марка *</label>
+                    <input type="text" id="brand" th:field="*{brand}" required>
+                    <div th:if="${#fields.hasErrors('brand')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{brand}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="model">Модель *</label>
+                    <input type="text" id="model" th:field="*{model}" required>
+                    <div th:if="${#fields.hasErrors('model')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{model}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="year">Год выпуска</label>
+                    <input type="number" id="year" th:field="*{year}" min="1900" max="2100">
+                    <div th:if="${#fields.hasErrors('year')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{year}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="capacityTons">Грузоподъемность (тонн) *</label>
+                    <input type="number" id="capacityTons" th:field="*{capacityTons}" step="0.01" min="0" required>
+                    <div th:if="${#fields.hasErrors('capacityTons')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{capacityTons}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="plateNumber">Номерной знак *</label>
+                    <input type="text" id="plateNumber" th:field="*{plateNumber}" required>
+                    <div th:if="${#fields.hasErrors('plateNumber')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{plateNumber}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="truckStatus">Статус *</label>
+                    <select id="truckStatus" th:field="*{truckStatus}" required>
+                        <option value="">Выберите статус</option>
+                        <option th:each="status : ${statuses}" 
+                                th:value="${status}" 
+                                th:text="${status}"
+                                th:selected="${truck.truckStatus == status}">Свободен</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('truckStatus')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{truckStatus}">Ошибка</div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" 
+                            th:text="${isEdit} ? '💾 Сохранить изменения' : '➕ Добавить грузовик'">
+                        Добавить
+                    </button>
+                    <a href="/trucks" class="btn btn-warning">↩️ Отмена</a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 Шулепов Иван, группа Ит-2 | Лабораторная работа по БД и СУБД</p>
+        </div>
+    </div>
+</body>
+</html>

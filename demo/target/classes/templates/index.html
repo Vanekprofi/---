@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная - Система управления водителями</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚚 Система управления водителями и грузовиками</h1>
+            <p>Студент: Шулепов Иван, группа Ит-2</p>
+            <div class="nav-tabs">
+                <a href="/" class="active">Главная</a>
+                <a href="/drivers">Водители</a>
+                <a href="/trucks">Грузовики</a>
+                <a href="/cargos">Грузы</a>
+                <a href="/routes">Маршруты</a>
+                <a href="/trips">Рейсы</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>👋 Добро пожаловать!</h2>
+            <p style="text-align: center; font-size: 1.3rem; margin: 25px 0; line-height: 1.8;">
+                Система предназначена для управления водителями, грузовиками,<br>
+                грузами, маршрутами и рейсами.
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 30px;">
+                <a href="/drivers" class="btn btn-primary">
+                    👤 Водители<br><small>Управление водителями</small>
+                </a>
+                <a href="/trucks" class="btn btn-primary">
+                    🚛 Грузовики<br><small>Управление техникой</small>
+                </a>
+                <a href="/cargos" class="btn btn-primary">
+                    📦 Грузы<br><small>Управление грузами</small>
+                </a>
+                <a href="/routes" class="btn btn-primary">
+                    🗺️ Маршруты<br><small>Управление маршрутами</small>
+                </a>
+                <a href="/trips" class="btn btn-primary">
+                    📍 Рейсы<br><small>Планирование рейсов</small>
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>ℹ️ Возможности системы</h2>
+            <ul style="line-height: 2.2; font-size: 1.1rem; padding-left: 25px; margin-top: 20px;">
+                <li>✅ Просмотр данных из базы данных</li>
+                <li>➕ Добавление новых записей с валидацией</li>
+                <li>✏️ Редактирование существующих записей</li>
+                <li>🗑️ Удаление записей с защитой целостности</li>
+                <li>🔍 Поиск и фильтрация данных</li>
+                <li>🔒 Проверка уникальности (номера лицензии, телефона, номерных знаков)</li>
+                <li>📱 Адаптивный дружелюбный интерфейс</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Шулепов Иван, группа Ит-2 | Лабораторная работа по БД и СУБД</p>
+        </div>
+    </div>
+</body>
+</html>

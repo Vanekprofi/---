@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit} ? 'Редактирование груза' : 'Новый груз'">Груз</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚚 Система управления водителями и грузовиками</h1>
+            <p>Студент: Шулепов Иван, группа Ит-2</p>
+            <div class="nav-tabs">
+                <a href="/">Главная</a>
+                <a href="/drivers">Водители</a>
+                <a href="/trucks">Грузовики</a>
+                <a href="/cargos" class="active">Грузы</a>
+                <a href="/routes">Маршруты</a>
+                <a href="/trips">Рейсы</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 th:text="${isEdit} ? 'Редактировать груз' : 'Добавить груз'">Добавить груз</h2>
+            
+            <form th:action="${actionUrl}" th:object="${cargo}" method="post">
+                <!-- ИСПРАВЛЕНО: блок ошибок перемещён ВНУТРЬ формы -->
+                <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+                    <p>⚠️ Пожалуйста, исправьте ошибки в форме:</p>
+                    <ul>
+                        <li th:each="error : ${#fields.errors('*')}" th:text="${error}">Ошибка</li>
+                    </ul>
+                </div>
+                
+                <input type="hidden" th:field="*{id}" />
+                
+                <div class="form-group">
+                    <label for="description">Описание *</label>
+                    <input type="text" id="description" th:field="*{description}" required>
+                    <div th:if="${#fields.hasErrors('description')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{description}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="weightTons">Вес (тонн) *</label>
+                    <input type="number" id="weightTons" th:field="*{weightTons}" step="0.01" min="0" required>
+                    <div th:if="${#fields.hasErrors('weightTons')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{weightTons}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sender">Отправитель *</label>
+                    <input type="text" id="sender" th:field="*{sender}" required>
+                    <div th:if="${#fields.hasErrors('sender')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{sender}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="receiver">Получатель *</label>
+                    <input type="text" id="receiver" th:field="*{receiver}" required>
+                    <div th:if="${#fields.hasErrors('receiver')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{receiver}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cargoType">Тип груза *</label>
+                    <select id="cargoType" th:field="*{cargoType}" required>
+                        <option value="">Выберите тип</option>
+                        <option th:each="type : ${types}" 
+                                th:value="${type}" 
+                                th:text="${type}"
+                                th:selected="${cargo.cargoType == type}">Хрупкий</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('cargoType')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{cargoType}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cargoStatus">Статус *</label>
+                    <select id="cargoStatus" th:field="*{cargoStatus}" required>
+                        <option value="">Выберите статус</option>
+                        <option th:each="status : ${statuses}" 
+                                th:value="${status}" 
+                                th:text="${status}"
+                                th:selected="${cargo.cargoStatus == status}">Доставлен</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('cargoStatus')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{cargoStatus}">Ошибка</div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" 
+                            th:text="${isEdit} ? '💾 Сохранить изменения' : '➕ Добавить груз'">
+                        Добавить
+                    </button>
+                    <a href="/cargos" class="btn btn-warning">↩️ Отмена</a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 Шулепов Иван, группа Ит-2 | Лабораторная работа по БД и СУБД</p>
+        </div>
+    </div>
+</body>
+</html>

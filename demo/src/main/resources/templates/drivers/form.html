@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit} ? 'Редактирование водителя' : 'Новый водитель'">Водитель</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚚 Система управления водителями и грузовиками</h1>
+            <p>Студент: Шулепов Иван, группа Ит-2</p>
+            <div class="nav-tabs">
+                <a href="/">Главная</a>
+                <a href="/drivers" class="active">Водители</a>
+                <a href="/trucks">Грузовики</a>
+                <a href="/cargos">Грузы</a>
+                <a href="/routes">Маршруты</a>
+                <a href="/trips">Рейсы</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 th:text="${isEdit} ? 'Редактировать водителя' : 'Добавить водителя'">Добавить водителя</h2>
+            
+            <form th:action="${actionUrl}" th:object="${driver}" method="post">
+                <!-- ИСПРАВЛЕНО: блок ошибок перемещён ВНУТРЬ формы -->
+                <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+                    <p>⚠️ Пожалуйста, исправьте ошибки в форме:</p>
+                    <ul>
+                        <li th:each="error : ${#fields.errors('*')}" th:text="${error}">Ошибка</li>
+                    </ul>
+                </div>
+                
+                <input type="hidden" th:field="*{id}" />
+                
+                <div class="form-group">
+                    <label for="surname">Фамилия *</label>
+                    <input type="text" id="surname" th:field="*{surname}" required>
+                    <div th:if="${#fields.hasErrors('surname')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{surname}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">Имя *</label>
+                    <input type="text" id="name" th:field="*{name}" required>
+                    <div th:if="${#fields.hasErrors('name')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{name}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="middleName">Отчество</label>
+                    <input type="text" id="middleName" th:field="*{middleName}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="birthDate">Дата рождения</label>
+                    <input type="date" id="birthDate" th:field="*{birthDate}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phoneNumber">Номер телефона *</label>
+                    <input type="tel" id="phoneNumber" th:field="*{phoneNumber}" 
+                           pattern="\d{11}" placeholder="11 цифр" required>
+                    <div th:if="${#fields.hasErrors('phoneNumber')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{phoneNumber}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="licenseNumber">Номер лицензии *</label>
+                    <input type="text" id="licenseNumber" th:field="*{licenseNumber}" required>
+                    <div th:if="${#fields.hasErrors('licenseNumber')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{licenseNumber}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="driverStatus">Статус *</label>
+                    <select id="driverStatus" th:field="*{driverStatus}" required>
+                        <option value="">Выберите статус</option>
+                        <option th:each="status : ${statuses}" 
+                                th:value="${status}" 
+                                th:text="${status}"
+                                th:selected="${driver.driverStatus == status}">Свободен</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('driverStatus')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{driverStatus}">Ошибка</div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" 
+                            th:text="${isEdit} ? '💾 Сохранить изменения' : '➕ Добавить водителя'">
+                        Добавить
+                    </button>
+                    <a href="/drivers" class="btn btn-warning">↩️ Отмена</a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 Шулепов Иван, группа Ит-2 | Лабораторная работа по БД и СУБД</p>
+        </div>
+    </div>
+</body>
+</html>

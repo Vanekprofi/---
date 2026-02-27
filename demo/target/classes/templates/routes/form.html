@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit} ? 'Редактирование маршрута' : 'Новый маршрут'">Маршрут</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚚 Система управления водителями и грузовиками</h1>
+            <p>Студент: Шулепов Иван, группа Ит-2</p>
+            <div class="nav-tabs">
+                <a href="/">Главная</a>
+                <a href="/drivers">Водители</a>
+                <a href="/trucks">Грузовики</a>
+                <a href="/cargos">Грузы</a>
+                <a href="/routes" class="active">Маршруты</a>
+                <a href="/trips">Рейсы</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 th:text="${isEdit} ? 'Редактировать маршрут' : 'Добавить маршрут'">Добавить маршрут</h2>
+            
+            <form th:action="${actionUrl}" th:object="${route}" method="post">
+                <!-- ИСПРАВЛЕНО: блок ошибок перемещён ВНУТРЬ формы -->
+                <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+                    <p>⚠️ Пожалуйста, исправьте ошибки в форме:</p>
+                    <ul>
+                        <li th:each="error : ${#fields.errors('*')}" th:text="${error}">Ошибка</li>
+                    </ul>
+                </div>
+                
+                <input type="hidden" th:field="*{id}" />
+                
+                <div class="form-group">
+                    <label for="origin">Пункт отправления *</label>
+                    <input type="text" id="origin" th:field="*{origin}" required>
+                    <div th:if="${#fields.hasErrors('origin')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{origin}">Ошибка</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="destination">Пункт назначения *</label>
+                    <input type="text" id="destination" th:field="*{destination}" required>
+                    <div th:if="${#fields.hasErrors('destination')}" class="alert alert-danger" style="margin-top: 5px;" 
+                         th:errors="*{destination}">Ошибка</div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" 
+                            th:text="${isEdit} ? '💾 Сохранить изменения' : '➕ Добавить маршрут'">
+                        Добавить
+                    </button>
+                    <a href="/routes" class="btn btn-warning">↩️ Отмена</a>
+                </div>
+            </form>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 Шулепов Иван, группа Ит-2 | Лабораторная работа по БД и СУБД</p>
+        </div>
+    </div>
+</body>
+</html>

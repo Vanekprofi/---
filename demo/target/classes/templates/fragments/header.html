@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' | Система управления'">Система управления</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:fragment="header">
+        <div class="header">
+            <h1>🚚 Система управления водителями и грузовиками</h1>
+            <p>Студент: Шулепов Иван, группа Ит-2</p>
+            <div class="nav-tabs">
+                <a href="/" th:class="${page == 'home' ? 'active' : ''}">Главная</a>
+                <a href="/drivers" th:class="${page == 'drivers' ? 'active' : ''}">Водители</a>
+                <a href="/trucks" th:class="${page == 'trucks' ? 'active' : ''}">Грузовики</a>
+                <a href="/cargos" th:class="${page == 'cargos' ? 'active' : ''}">Грузы</a>
+                <a href="/routes" th:class="${page == 'routes' ? 'active' : ''}">Маршруты</a>
+                <a href="/trips" th:class="${page == 'trips' ? 'active' : ''}">Рейсы</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

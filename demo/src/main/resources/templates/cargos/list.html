@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Грузы - Система управления</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚚 Система управления водителями и грузовиками</h1>
+            <p>Студент: Шулепов Иван, группа Ит-2</p>
+            <div class="nav-tabs">
+                <a href="/">Главная</a>
+                <a href="/drivers">Водители</a>
+                <a href="/trucks">Грузовики</a>
+                <a href="/cargos" class="active">Грузы</a>
+                <a href="/routes">Маршруты</a>
+                <a href="/trips">Рейсы</a>
+            </div>
+        </div>
+        
+        <div th:if="${param.success}" class="alert alert-success">
+            <span th:if="${param.success[0] == 'created'}">✅ Груз успешно добавлен!</span>
+            <span th:if="${param.success[0] == 'updated'}">✅ Груз успешно обновлен!</span>
+            <span th:if="${param.success[0] == 'deleted'}">✅ Груз успешно удален!</span>
+        </div>
+        
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}">Ошибка</div>
+        
+        <div class="card">
+            <h2>Грузы</h2>
+            
+            <!-- УБРАН ФИЛЬТР ПО СТАТУСАМ -->
+            <a href="/cargos/new" class="btn btn-success" style="margin-bottom: 20px; display: inline-block;">
+                ➕ Добавить груз
+            </a>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Описание</th>
+                            <th>Вес (т)</th>
+                            <th>Отправитель</th>
+                            <th>Получатель</th>
+                            <th>Тип</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="cargo : ${cargos}">
+                            <td th:text="${cargo.id}">1</td>
+                            <td th:text="${cargo.description}">Стеклянная тара</td>
+                            <td th:text="${cargo.weightTons}">10.00</td>
+                            <td th:text="${cargo.sender}">ООО "СтеклоПром"</td>
+                            <td th:text="${cargo.receiver}">ЗАО "Напитки"</td>
+                            <td th:text="${cargo.cargoType}">Хрупкий</td>
+                            <td>
+                                <span class="status-badge" 
+                                      th:classappend="${cargo.statusClass}"
+                                      th:text="${cargo.cargoStatus}">
+                                    В_пути
+                                </span>
+                            </td>
+                            <td>
+                                <a th:href="@{/cargos/edit/{id}(id=${cargo.id})}" class="btn btn-warning" style="padding: 8px 15px; min-width: 80px;">✏️ Редакт.</a>
+                                <a th:href="@{/cargos/delete/{id}(id=${cargo.id})}" 
+                                   class="btn btn-danger" style="padding: 8px 15px; min-width: 80px;"
+                                   onclick="return confirm('Удалить груз &quot;' + this.dataset.desc + '&quot;?')"
+                                   th:data-desc="${cargo.description}">🗑️ Удалить</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(cargos)}">
+                            <td colspan="8" style="text-align: center; padding: 40px; color: #999;">
+                                📭 Нет данных. <a href="/cargos/new" class="btn btn-success" style="margin-top: 10px; padding: 8px 15px;">Добавить первый груз</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 Шулепов Иван, группа Ит-2 | Лабораторная работа по БД и СУБД</p>
+        </div>
+    </div>
+</body>
+</html>
